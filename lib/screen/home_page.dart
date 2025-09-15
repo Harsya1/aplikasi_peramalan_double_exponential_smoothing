@@ -5,6 +5,8 @@ import '../widgets/data_table_widget.dart';
 import '../widgets/sales_chart.dart';
 import '../widgets/parameter_controls.dart';
 import '../widgets/statistics_card.dart';
+import '../widgets/forecast_options_widget.dart';
+import '../widgets/coffee_types_analysis_widget.dart';
 import '../utils/ui_strings.dart';
 
 class HomePage extends StatefulWidget {
@@ -133,6 +135,12 @@ class _HomePageState extends State<HomePage> {
           return SingleChildScrollView(
             child: Column(
               children: [
+                // Forecast Options (New Enhanced Features)
+                const ForecastOptionsWidget(),
+
+                // Coffee Types Analysis (New Feature)
+                const CoffeeTypesAnalysisWidget(),
+
                 // Parameter Controls
                 const ParameterControls(),
 

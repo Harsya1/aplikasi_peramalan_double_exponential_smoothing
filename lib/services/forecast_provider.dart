@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import '../models/sales_data.dart';
 import '../services/data_service.dart';
 import '../services/forecasting_service.dart';
+import '../services/enhanced_forecasting_service.dart';
 import '../utils/ui_strings.dart';
 
 class ForecastProvider extends ChangeNotifier {
@@ -93,6 +94,41 @@ class ForecastProvider extends ChangeNotifier {
       debugPrint(_errorMessage);
       _forecastData = [];
     }
+  }
+
+  // New method for enhanced forecasting with variations
+  Future<void> calculateEnhancedForecast({
+    bool includeSeasonality = true,
+    bool includeRandomVariation = true,
+  }) async {
+    if (_historicalData.isEmpty) {
+      await loadData();
+      return;
+    }
+
+    try {
+      // Use enhanced forecasting service
+      _forecastData = EnhancedForecastingService.generateEnhancedForecast(
+        historicalData: _historicalData,
+        alpha: _alpha,
+        forecastPeriods: _forecastPeriods,
+        includeSeasonality: includeSeasonality,
+        includeRandomVariation: includeRandomVariation,
+      );
+
+      // Update statistics and notify listeners
+      notifyListeners();
+    } catch (e) {
+      _errorMessage = '${UIStrings.errorForecasting}${e.toString()}';
+      debugPrint(_errorMessage);
+      _forecastData = [];
+      notifyListeners();
+    }
+  }
+
+  // Calculate forecast with standard DES method
+  void calculateForecast() {
+    _performForecasting().then((_) => notifyListeners());
   }
 
   void clearError() {
